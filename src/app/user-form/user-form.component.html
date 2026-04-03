@@ -1,0 +1,164 @@
+<div class="page-wrapper">
+    <div class="form-header">
+        <h1>User Registration</h1>
+        <p>Fill in your details below to complete registration</p>
+    </div>
+
+    <div class="form-card">
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+            <p class="section-title">Personal Information</p>
+            <div class="form-grid">
+                <div class="field">
+                    <label>Full Name</label>
+                    <input type="text" formControlName="fullName" placeholder="John Doe" (blur)="onNameBlur()" />
+                    <span class="error-msg" *ngIf="form.get('fullName')?.invalid && form.get('fullName')?.touched">
+                        Min 2, max 50 characters required
+                    </span>
+                </div>
+
+                <div class="field">
+                    <label>Email Address</label>
+                    <input type="email" formControlName="email" placeholder="john@example.com" />
+                    <span class="error-msg" *ngIf="form.get('email')?.invalid && form.get('email')?.touched">
+                        Enter a valid email address
+                    </span>
+                </div>
+
+                <div class="field">
+                    <label>Phone Number</label>
+                    <input type="text" formControlName="phone" placeholder="10-digit number" />
+                    <span class="error-msg" *ngIf="form.get('phone')?.invalid && form.get('phone')?.touched">
+                        Enter a valid 10-digit number
+                    </span>
+                </div>
+
+                <div class="field">
+                    <label>Date of Birth</label>
+                    <input type="date" formControlName="dob" />
+                    <span class="error-msg" *ngIf="form.get('dob')?.invalid && form.get('dob')?.touched">
+                        Must be at least 18 years old
+                    </span>
+                </div>
+
+                <div class="field">
+                    <label>Gender</label>
+                    <select formControlName="gender">
+                        <option value="">Select gender</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+                    </select>
+                    <span class="error-msg" *ngIf="form.get('gender')?.invalid && form.get('gender')?.touched">Gender is
+                        required</span>
+                </div>
+
+                <div class="field">
+                    <label>Predicted Age <span style="color: var(--accent-2); font-size:0.7rem;">(via agify.io
+                            API)</span></label>
+                    <input type="text" formControlName="predictedAge" readonly placeholder="Auto-filled on name blur" />
+                </div>
+            </div>
+
+            <p class="section-title">Address Details</p>
+            <div class="form-grid">
+                <div class="field full-width">
+                    <label>Address Line 1</label>
+                    <input type="text" formControlName="address1" placeholder="Street address, P.O. box" />
+                    <span class="error-msg"
+                        *ngIf="form.get('address1')?.invalid && form.get('address1')?.touched">Address is
+                        required</span>
+                </div>
+
+                <div class="field full-width">
+                    <label>Address Line 2 <span
+                            style="color:var(--text-muted); font-size:0.7rem;">(optional)</span></label>
+                    <input type="text" formControlName="address2" placeholder="Apartment, suite, unit, floor, etc." />
+                </div>
+
+                <div class="field">
+                    <label>Country</label>
+                    <select formControlName="country" (change)="onCountryChange($any($event.target).value)">
+                        <option value="">Select country</option>
+                        <option *ngFor="let c of countries">{{c}}</option>
+                    </select>
+                    <span class="error-msg" *ngIf="form.get('country')?.invalid && form.get('country')?.touched">Country
+                        is required</span>
+                </div>
+
+                <div class="field">
+                    <label>State / Province</label>
+                    <select formControlName="state" (change)="onStateChange($any($event.target).value)">
+                        <option value="">Select state</option>
+                        <option *ngFor="let s of states">{{s}}</option>
+                    </select>
+                    <span class="error-msg" *ngIf="form.get('state')?.invalid && form.get('state')?.touched">State is
+                        required</span>
+                </div>
+
+                <div class="field">
+                    <label>City</label>
+                    <select formControlName="city">
+                        <option value="">Select city</option>
+                        <option *ngFor="let ct of cities">{{ct}}</option>
+                    </select>
+                    <span class="error-msg" *ngIf="form.get('city')?.invalid && form.get('city')?.touched">City is
+                        required</span>
+                </div>
+
+                <div class="field">
+                    <label>Zip / Postal Code</label>
+                    <input type="text" formControlName="zipCode" placeholder="e.g. 400001" />
+                    <span class="error-msg" *ngIf="form.get('zipCode')?.invalid && form.get('zipCode')?.touched">5–6
+                        alphanumeric characters</span>
+                </div>
+            </div>
+
+            <p class="section-title">Professional Details</p>
+            <div class="form-grid">
+                <div class="field">
+                    <label>Occupation</label>
+                    <select formControlName="occupation">
+                        <option value="">Select occupation</option>
+                        <option>Student</option>
+                        <option>Engineer</option>
+                        <option>Doctor</option>
+                        <option>Other</option>
+                    </select>
+                    <span class="error-msg"
+                        *ngIf="form.get('occupation')?.invalid && form.get('occupation')?.touched">Occupation is
+                        required</span>
+                </div>
+
+                <div class="field">
+                    <label>Annual Income <span
+                            style="color:var(--text-muted); font-size:0.7rem;">(optional)</span></label>
+                    <input type="number" formControlName="annualIncome" placeholder="e.g. 500000" />
+                </div>
+            </div>
+
+            <p class="section-title">Signature</p>
+            <div class="signature-area">
+                <div class="canvas-wrapper">
+                    <canvas #signatureCanvas width="800" height="140"></canvas>
+                    <span class="canvas-hint" id="canvasHint">Draw your signature here</span>
+                </div>
+                <div class="canvas-actions">
+                    <button type="button" class="btn-clear" (click)="clearSignature()">✕ Clear</button>
+                </div>
+            </div>
+
+            <div class="edit-banner" *ngIf="isEditMode">
+                <span>✎ Editing existing user record</span>
+                <button type="button" class="btn-cancel" (click)="cancelEdit()">✕ Cancel</button>
+            </div>
+
+            <div class="submit-row">
+                <button type="submit" class="btn-submit" [disabled]="form.invalid">
+                    {{ isEditMode ? 'Update User →' : 'Submit Registration →' }}
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>

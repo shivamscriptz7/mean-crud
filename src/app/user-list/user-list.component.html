@@ -1,0 +1,42 @@
+<div class="list-wrapper">
+  <div class="list-header">
+    <h2>Registered Users</h2>
+    <span class="badge-count">{{ users.length }} records</span>
+  </div>
+
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>City</th>
+          <th>Occupation</th>
+          <th>Pred. Age</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users">
+          <td>{{ user.fullName }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.phone }}</td>
+          <td>{{ user.city }}</td>
+          <td>{{ user.occupation }}</td>
+          <td><span class="predicted-age">{{ user.predictedAge || '—' }}</span></td>
+          <td>
+            <div class="actions">
+              <button class="btn-edit" (click)="onEdit(user)">✎ Edit</button>
+              <button class="btn-pdf" (click)="downloadPdf(user._id)">↓ PDF</button>
+              <button class="btn-delete" (click)="deleteUser(user._id)">Delete</button>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="users.length === 0">
+          <td colspan="7" class="empty-state">No users registered yet</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
