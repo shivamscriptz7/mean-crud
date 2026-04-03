@@ -11,7 +11,6 @@ A full-stack CRUD application built with **MongoDB, Express, Angular, Node.js** 
  ![alt text](<Screenshot 2026-04-03 155541.png>)
  ![alt text](<Screenshot 2026-04-03 155408.png>) 
  ![alt text](<Screenshot 2026-04-03 155426.png>)
- ![alt text](<Screenshot 2026-04-03 155459.png>)
 
 ---
 
