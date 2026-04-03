@@ -14,6 +14,10 @@ A full-stack CRUD application built with **MongoDB, Express, Angular, Node.js** 
 
 ---
 
+## Screenshots
+Generated Pdf
+![alt text](image.png)
+
 ## Features
 
 - 14-field registration form with live validation
@@ -27,6 +31,7 @@ A full-stack CRUD application built with **MongoDB, Express, Angular, Node.js** 
 ---
 
 ## Project Structure
+
 
 ```
 MEAN-CRUD/
@@ -186,3 +191,5 @@ ng serve
 - Age prediction triggers on blur of the Full Name field
 - Edit mode loads existing user data back into the form with a blue banner indicator
 - PDF is generated server-side using PDFKit with styled sections and embedded signature
+
+
