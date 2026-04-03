@@ -36,7 +36,7 @@ MEAN-CRUD/
 │   ├── routes/
 │   │   └── users.js          ← CRUD + PDF routes
 │   ├── .env                  ← MongoDB URI & PORT
-│   └── server.js             ← Express app entry point
+│   
 │
 └── src/
     └── app/
@@ -54,7 +54,7 @@ MEAN-CRUD/
         ├── app.component.html
         ├── app.module.ts
         └── styles.css
-```
+......... server.js   ← server entry point 
 
 ---
 
