@@ -29,9 +29,7 @@ Generated Pdf
 - MongoDB for persistent storage
 
 ---
-
 ## Project Structure
-
 
 ```
 MEAN-CRUD/
@@ -39,9 +37,7 @@ MEAN-CRUD/
 │   ├── models/
 │   │   └── User.js           ← Mongoose schema
 │   ├── routes/
-│   │   └── users.js          ← CRUD + PDF routes
-│   ├── .env                  ← MongoDB URI & PORT
-│   
+│       └── users.js          ← CRUD + PDF routes
 │
 └── src/
     └── app/
@@ -59,79 +55,49 @@ MEAN-CRUD/
         ├── app.component.html
         ├── app.module.ts
         └── styles.css
-......... server.js   ← server entry point 
+
+────────── server.js   ← server entry point 
+────────── .env        ← MongoDB URI & PORT  
+```
 
 ---
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) v16+
-- [Angular CLI](https://angular.io/cli) v15+
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (for MongoDB)
+* Node.js v16.20.2
+* Angular CLI (Angular 14.3.0)
+* MongoDB (Local installation or MongoDB Atlas)
 
 ---
 
-## Docker Database Setup
+## Environment Configuration
 
-MongoDB runs in a Docker container — no local installation needed.
+Create a `.env` file in the root:
 
-### 1. Create `docker-compose.yml` in project root
-
-```yaml
-version: "3.8"
-services:
-  mongodb:
-    image: mongo:latest
-    container_name: mongodb_container
-    restart: always
-    ports: ["27017:27017"]
-    environment:
-      MONGO_INITDB_DATABASE: meanApp
-    volumes: [mongo_data:/data/db]
-
-volumes:
-  mongo_data:
 ```
-
-### 2. Start / Stop Containers
-
-```bash
-# Start MongoDB in background
-docker compose up -d
-
-# Stop containers
-docker compose down
-
-# Verify running containers
-docker ps
-```
-
-### 3. MongoDB Connection
-
-Config in `server.js`:
-
-```javascript
-mongoose.connect("mongodb://localhost:27017/meanApp");
-```
-MONGO_URI=mongodb://localhost:27017/meanApp
 PORT=3000
+MONGO_URI=your_mongodb_connection_string
 ```
 
 ---
 
 ## Installation & Run
 
-### Step 1 — Clone & install backend
+### Step 1 — Install backend dependencies
 
 ```bash
 npm install
 ```
 
-### Step 2 — Start MongoDB via Docker
+### Step 2 — Start MongoDB
 
-```bash
-docker compose up -d
-```
+👉 Option 1: Local MongoDB
+
+* Ensure MongoDB service is running locally (default: mongodb://127.0.0.1:27017)
+
+👉 Option 2: MongoDB Atlas (Cloud)
+
+* Use your Atlas connection string in `.env`
 
 ### Step 3 — Start backend server
 
@@ -140,10 +106,10 @@ node server.js
 # Server runs at http://localhost:3000
 ```
 
-### Step 4 — Install & start frontend
+### Step 4 — Install & start frontend (Angular 14)
 
 ```bash
-cd frontend        # or project root where Angular lives
+cd frontend
 npm install
 ng serve
 # App runs at http://localhost:4200
@@ -153,43 +119,55 @@ ng serve
 
 ## API Endpoints
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `GET` | `/api/users` | Get all users |
-| `POST` | `/api/users` | Create new user |
-| `PUT` | `/api/users/:id` | Update user by ID |
-| `DELETE` | `/api/users/:id` | Delete user by ID |
-| `GET` | `/api/users/:id/pdf` | Download PDF for user |
+| Method | Endpoint           | Description           |
+| ------ | ------------------ | --------------------- |
+| GET    | /api/users         | Get all users         |
+| POST   | /api/users         | Create new user       |
+| PUT    | /api/users/:id     | Update user by ID     |
+| DELETE | /api/users/:id     | Delete user by ID     |
+| GET    | /api/users/:id/pdf | Download PDF for user |
 
 ---
 
 ## External API Used
 
-| API | Purpose | URL |
-|-----|---------|-----|
-| agify.io | Predict age from name | `https://api.agify.io/?name={name}` |
+| API      | Purpose               | URL                                                                    |
+| -------- | --------------------- | ---------------------------------------------------------------------- |
+| agify.io | Predict age from name | [https://api.agify.io/?name={name}](https://api.agify.io/?name={name}) |
 
 ---
 
 ## Tech Stack
 
-| Layer | Technology |
-|-------|-----------|
-| Frontend | Angular 15, TypeScript |
-| Backend | Node.js, Express.js |
-| Database | MongoDB (Docker) |
-| ODM | Mongoose |
-| PDF | PDFKit |
-| Styling | Custom CSS (Dark Glassmorphism) |
+| Layer    | Technology                      |
+| -------- | ------------------------------- |
+| Frontend | Angular 14, TypeScript          |
+| Backend  | Node.js (v16), Express.js       |
+| Database | MongoDB (Local / Atlas)         |
+| ODM      | Mongoose                        |
+| PDF      | PDFKit                          |
+| Styling  | Custom CSS (Dark Glassmorphism) |
 
 ---
 
-## Notes
+## Features / Notes
 
-- Signature is captured as base64 PNG from HTML Canvas and stored in MongoDB
-- Cascading dropdowns: USA / India / Canada → States → Cities
-- Age prediction triggers on blur of the Full Name field
-- Edit mode loads existing user data back into the form with a blue banner indicator
-- PDF is generated server-side using PDFKit with styled sections and embedded signature
+* Signature is captured as base64 PNG from HTML Canvas and stored in MongoDB
+* Cascading dropdowns: USA / India / Canada → States → Cities
+* Age prediction triggers on blur of the Full Name field
+* Edit mode loads existing user data back into the form with a blue banner indicator
+* PDF is generated server-side using PDFKit with styled sections and embedded signature
 
+---
 
+## Version Info (Important for Interview)
+
+* Angular Version: 14
+* Node.js Version: 16
+* MongoDB: Local or Atlas
+
+---
+
+## Author Notes
+
+This project demonstrates a complete MEAN stack CRUD application with additional features like PDF generation and external API integration, suitable for interview and practical use.
